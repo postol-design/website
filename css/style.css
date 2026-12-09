@@ -1194,20 +1194,20 @@ html.bf-off .bf-tc { display: none; }
 html.bf-pre .bf-only-pre, html.bf-on .bf-only-on, html.bf-off .bf-only-off { display: inline-flex !important; }
 .bf-ended { margin: 0; color: var(--mute); }
 .bf-offers { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); margin-top: clamp(36px, 4.5vw, 56px); }
-.bf-off { display: flex; flex-direction: column; gap: 8px; padding: clamp(20px, 2.4vw, 28px); border: 1px solid var(--line); border-radius: var(--r); background: var(--white); }
-.bf-off--main { background: var(--graphite); color: var(--white); border-color: var(--graphite); }
+.bf-card { display: flex; flex-direction: column; gap: 8px; padding: clamp(20px, 2.4vw, 28px); border: 1px solid var(--line); border-radius: var(--r); background: var(--white); }
+.bf-card--main { background: var(--graphite); color: var(--white); border-color: var(--graphite); }
 .bf-tag { font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--brown-d); }
-.bf-off--main .bf-tag { color: var(--brown); }
+.bf-card--main .bf-tag { color: var(--brown); }
 .bf-pct { font-size: clamp(2.75rem, 5vw, 4rem); font-weight: 600; line-height: 1; letter-spacing: -.03em; }
-.bf-off > p { margin: 0; font-size: 1rem; line-height: 1.45; }
+.bf-card > p { margin: 0; font-size: 1rem; line-height: 1.45; }
 .bf-gift { display: flex; gap: 10px; align-items: flex-start; margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--line); font-weight: 600; line-height: 1.45; }
-.bf-off--main .bf-gift { border-top-color: rgba(255, 255, 255, .2); }
+.bf-card--main .bf-gift { border-top-color: rgba(255, 255, 255, .2); }
 .bf-gift .bf-i { width: 20px; height: 20px; margin-top: 1px; color: var(--brown); }
-.bf-off .bf-ex { margin-top: auto; padding-top: 10px; font-size: .9375rem; color: var(--mute); }
-.bf-off--main .bf-ex { color: var(--beige); }
+.bf-card .bf-ex { margin-top: auto; padding-top: 10px; font-size: .9375rem; color: var(--mute); }
+.bf-card--main .bf-ex { color: var(--beige); }
 .bf-ex s { opacity: .7; }
 .bf-ex b { color: var(--brown-d); font-weight: 700; }
-.bf-off--main .bf-ex b { color: var(--brown); }
+.bf-card--main .bf-ex b { color: var(--brown); }
 .bf-gifts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 20px); margin-top: clamp(16px, 2vw, 24px); }
 .bf-gifts figure { margin: 0; }
 .bf-gifts img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--r); background: #e6e1d9; }
@@ -1221,7 +1221,7 @@ html.bf-pre .bf-only-pre, html.bf-on .bf-only-on, html.bf-off .bf-only-off { dis
 .bf-quotes p { margin: 0; font-size: .875rem; color: var(--mute); }
 .bf-quotes p b { color: var(--graphite); }
 .bf-formtag { margin: 0; padding: 10px 14px; border-radius: var(--r); background: var(--graphite); color: var(--white); font-size: .875rem; font-weight: 600; }
-html[data-theme="dark"] .bf-off:not(.bf-off--main), html[data-theme="dark"] .bf-quotes li { background: #22201f; }
+html[data-theme="dark"] .bf-card:not(.bf-card--main), html[data-theme="dark"] .bf-quotes li { background: #22201f; }
 @media (max-width: 1000px) { .bf-offers, .bf-quotes { grid-template-columns: 1fr; } }
 @media (max-width: 760px) {
   .bf-gifts { grid-template-columns: 1fr; }
@@ -1281,14 +1281,14 @@ html[data-theme="dark"] body[data-page="blackfriday"] .site-header { background:
 }
 /* Black Friday strip above the menu on every page: fixed at the very top, the header sits under it (--bfbar);
    gone after the offer (html.bf-off) */
-:root { --bfbar: 34px; }
+:root { --bfbar: 0px; } /* the offer strip is gone (Black Friday ended); set 34px again for a new strip */
 html.bf-off { --bfbar: 0px; }
 .bf-strip { position: fixed; inset: 0 0 auto 0; z-index: 101; height: var(--bfbar); padding: 0; display: flex; align-items: center; background: #111; color: #f3d9a4; }
 .bf-track span { font-size: .75rem; }
 .site-header { top: var(--bfbar); }
 body { padding-top: var(--bfbar); }
 .mmenu { top: var(--bfbar); }
-@media (max-width: 760px) { :root { --bfbar: 30px; } html.bf-off { --bfbar: 0px; } .bf-strip { padding: 0; } .bf-track span { font-size: .6875rem; } }
+@media (max-width: 760px) { :root { --bfbar: 0px; } .bf-strip { padding: 0; } .bf-track span { font-size: .6875rem; } }
 /* the menu item is a black pill */
 .nav .nav-bf { padding: 6px 14px 6px 11px; border-radius: 999px; background: #111; color: #f3d9a4; }
 .nav .nav-bf::after { display: none; }
@@ -1308,7 +1308,7 @@ html[data-theme="dark"] .nav .nav-bf, html[data-theme="dark"] .mmenu nav a.nav-b
 .bf-slots { margin: 16px 0 0; font-size: .9375rem; color: #cfc7bc; }
 .bf-slots b { color: #f3d9a4; }
 html.bf-off .bf-hide-off { display: none; }
-.bf-off .bf-ex2 { margin: 2px 0 0; font-size: .9375rem; color: var(--mute); }
+.bf-card .bf-ex2 { margin: 2px 0 0; font-size: .9375rem; color: var(--mute); }
 .bf-ex2 s { opacity: .7; }
 .bf-ex2 b { color: var(--brown-d); }
 .bf-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -1351,11 +1351,11 @@ html[data-theme="dark"] .bf-faq { background: #1f1d1c; }
 .bf-form .bf-formtag { margin-bottom: 4px; }
 @media (max-width: 760px) { .bf-gifts { row-gap: 48px; } } /* phones: the two gifts read as separate blocks */
 /* Black Friday: the examples are labelled as sample calculations */
-.bf-off .bf-exl { margin-top: auto; padding-top: 14px; font-size: .6875rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
-.bf-off--main .bf-exl { color: #a59d94; }
-.bf-off .bf-exl + .bf-ex { margin-top: 4px; padding-top: 0; }
-.bf-off--main .bf-ex2 { color: var(--beige); }
-.bf-off--main .bf-ex2 b { color: var(--brown); }
+.bf-card .bf-exl { margin-top: auto; padding-top: 14px; font-size: .6875rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--mute); }
+.bf-card--main .bf-exl { color: #a59d94; }
+.bf-card .bf-exl + .bf-ex { margin-top: 4px; padding-top: 0; }
+.bf-card--main .bf-ex2 { color: var(--beige); }
+.bf-card--main .bf-ex2 b { color: var(--brown); }
 main { display: flow-root; } /* the first block's top margin stays inside main, so main's white covers the area under the header (the sticky footer showed through on case pages) */
 /* the EN/RU switch lives only in the footer (Svetlana's request): hidden in the header and the mobile menu */
 .hdr-r .lang, .mm-foot .lang { display: none; }
