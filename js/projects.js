@@ -28,7 +28,7 @@ window.PROJECTS = [
     revText: { en: 'Because the 3D model was the designer’s own, he could comment on every view twice, free of charge, and every comment went into the final images.', ru: 'Так как 3D-модель была собственной моделью дизайнера, он мог дважды бесплатно вносить правки в каждый вид, и каждая из них вошла в финальные изображения.' },
     revisions: ['revisions-1', 'revisions-2'], finals: ['final-1', 'final-2', 'final-3', 'final-4'], zoom: ['zoom-1', 'zoom-2', 'zoom-3', 'zoom-4'],
     // his reply to the first drafts (the blurred screenshot shows only these words)
-    review: { q: { en: '“Thanks Sveta. This is looking wonderful so far. … Thanks so much”', ru: '«Спасибо, Света. Пока всё выглядит чудесно. … Огромное спасибо»' }, who: 'Scott, Director / Licensed Building Designer', shot: 'images/review-shot-scott-2.png' }
+    review: { q: { en: '“Thanks Sveta. This is looking wonderful so far. … Thanks so much”', ru: '«Спасибо, Света. Пока всё выглядит чудесно. … Огромное спасибо»' }, who: { en: 'Scott, Director / Licensed Building Designer', ru: 'Scott, директор, лицензированный проектировщик зданий' }, shot: 'images/review-shot-scott-2.png' }
   },
   {
     slug: 'growing-scope', n: '02', cover: 'images/projects/growing-scope/final-1.jpg',
@@ -57,7 +57,7 @@ window.PROJECTS = [
     modelText: { en: 'I built the 3D model from the concept plan and the photos, then sent angles to choose from. The video walks through the model; below are the angles of all five views.', ru: '3D-модель я построила по концепт-плану и фото, затем прислала ракурсы на выбор. На видео — проход по модели, ниже — ракурсы всех пяти видов.' },
     angle: 'angle', angleFinal: 'final-1',
     finals: ['final-1', 'final-2', 'final-3', 'final-4', 'final-5'], zoom: ['zoom-1', 'zoom-2', 'zoom-3', 'zoom-4', 'zoom-5'],
-    review: { q: { en: '“Everything looks fabulous! Thanks so much for sharing your talent with me, and for going the extra mile to get things on time. I really appreciate it and look forward to working together again.”', ru: '«Всё выглядит потрясающе! Спасибо, что поделились своим талантом и сделали всё возможное, чтобы успеть вовремя. Очень ценю это и с нетерпением жду новой работы вместе.»' }, who: 'Mariella, Lead Designer', shot: 'images/review-shot-mariella.png' }
+    review: { q: { en: '“Everything looks fabulous! Thanks so much for sharing your talent with me, and for going the extra mile to get things on time. I really appreciate it and look forward to working together again.”', ru: '«Всё выглядит потрясающе! Спасибо, что поделились своим талантом и сделали всё возможное, чтобы успеть вовремя. Очень ценю это и с нетерпением жду новой работы вместе.»' }, who: { en: 'Mariella, Lead Designer', ru: 'Mariella, главный дизайнер' }, shot: 'images/review-shot-mariella.png' }
   },
   {
     slug: 'exterior-to-interior', n: '03', cover: 'images/projects/exterior-to-interior/final-1.jpg',
@@ -88,14 +88,14 @@ window.PROJECTS = [
     angle: 'angle', angleFinal: 'final-1',
     angleTitle: { en: 'The model angle and the final exterior', ru: 'Ракурс модели и финальный экстерьер' },
     finals: ['final-1', 'final-2', 'final-3', 'final-4', 'final-5'], zoom: ['zoom-1', 'zoom-2', 'zoom-3', 'zoom-4', 'zoom-5'],
-    review: { q: { en: '“Amazing! Yes! Thank you. … Thank you for all your work!”', ru: '«Потрясающе! Да! Спасибо. … Спасибо за всю вашу работу!»' }, who: 'Michelle, Design & Development', shot: 'images/projects/exterior-to-interior/review-shot.png' }
+    review: { q: { en: '“Amazing! Yes! Thank you. … Thank you for all your work!”', ru: '«Потрясающе! Да! Спасибо. … Спасибо за всю вашу работу!»' }, who: { en: 'Michelle, Design & Development', ru: 'Michelle, дизайн и девелопмент' }, shot: 'images/projects/exterior-to-interior/review-shot.png' }
   },
   {
     slug: 'four-rooms-presentation', n: '04', cover: 'images/projects/four-rooms-presentation/final-1.jpg',
     services: [['svp.s1', 'Interior rendering', 'interior-rendering.html', 1], ['svp.s6', '2D floor plan', 'floor-plan-rendering.html', 3]],
     title: { en: 'Four rooms for a client presentation', ru: 'Четыре комнаты для презентации клиенту' },
     type: { en: 'Interior renderings · Floor plan', ru: 'Интерьерные визуализации · План' },
-    client: 'Patrick · Interior designer', location: { en: 'Los Angeles, USA', ru: 'Лос-Анджелес, США' },
+    client: { en: 'Patrick · Interior designer', ru: 'Patrick · дизайнер интерьера' }, location: { en: 'Los Angeles, USA', ru: 'Лос-Анджелес, США' },
     // Svetlana built the 3D model and reworked the floor plan to the designer's specification
     role: { en: 'The 3D model, the floor plan reworked to match the specification, four interior views and a 2D floor plan, finished by hand in Procreate', ru: '3D-модель, план этажа, доработанный под спецификацию, четыре интерьерных вида и 2D-план этажа, прорисованные вручную в Procreate' },
     facts: [
@@ -118,7 +118,7 @@ drawingsTitle: { en: 'From the designer’s plan set and mockups', ru: 'Из п�
     angle: 'angle-2', angleFinal: 'final-2',
     revText: { en: 'Two free revision rounds are included on every view. Patrick wanted to refine the design further, so the extra rounds were added to the order, and he gladly paid for them.', ru: 'Два бесплатных раунда правок на каждый вид включены. Патрик хотел доработать дизайн дальше, поэтому дополнительные круги добавили к заказу, и он охотно их оплатил.' },
     finals: ['final-1', 'final-2', 'final-3', 'final-4', 'final-5'], zoom: ['zoom-1', 'zoom-2', 'zoom-3', 'zoom-4', 'zoom-5'],
-    review: { q: { en: '“Of course! I’m so glad I found you! Your artwork is adding so much to my presentations and I’m so excited to share them with my clients.”', ru: '«Конечно! Я так рад, что нашёл вас! Ваши работы так много добавляют моим презентациям, и мне не терпится показать их клиентам.»' }, who: 'Patrick, Interior designer', shot: 'images/projects/four-rooms-presentation/review-shot.png' }
+    review: { q: { en: '“Of course! I’m so glad I found you! Your artwork is adding so much to my presentations and I’m so excited to share them with my clients.”', ru: '«Конечно! Я так рад, что нашёл вас! Ваши работы так много добавляют моим презентациям, и мне не терпится показать их клиентам.»' }, who: { en: 'Patrick, Interior designer', ru: 'Patrick, дизайнер интерьера' }, shot: 'images/projects/four-rooms-presentation/review-shot.png' }
   },
   { slug: 'coastal-kitchen', n: '06', cover: 'images/hero-kitchen.jpg', title: { en: 'Kitchen with a blue tile range niche', ru: 'Кухня с нишей из синей плитки' }, type: { en: 'Interior rendering', ru: 'Интерьерная визуализация' }, finalsAbs: ['images/hero-kitchen.jpg'] },
   { slug: 'girls-bedroom', n: '07', cover: 'images/hero-kids-bedroom.jpg', title: { en: 'Girl\'s bedroom', ru: 'Детская для девочки' }, type: { en: 'Interior rendering', ru: 'Интерьерная визуализация' }, finalsAbs: ['images/hero-kids-bedroom.jpg'] },

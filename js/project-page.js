@@ -14,6 +14,7 @@
   var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
   // a translatable piece of text: EN in the HTML, RU registered for main.js
   var t = function (key, v) { ru[k + key] = v.ru; return '<span data-i18n="' + k + key + '">' + esc(v.en) + '</span>'; };
+  var tx = function (key, v) { return typeof v === 'string' ? esc(v) : t(key, v); };
   var src = function (name) { return 'images/projects/' + p.slug + '/' + name + '.jpg'; };
   var title = p.title.en;
   window.PAGE_META_RU = { t: p.title.ru + ' — Светлана Постол', d: p.intro ? p.intro.ru.slice(0, 155) : '' };
@@ -62,7 +63,7 @@
   html += '<div class="wrap pg-bar">' + crumbs + '</div>' +
     '<section class="pg-hero"><img src="' + cover + '"' + heroSet + ' alt="' + esc(title) + '" fetchpriority="high"><div class="pg-hero-cap wrap">' +
     '<span class="label">[ ' + t('type', p.type) + ' ]</span><h1 class="pg-title">' + t('title', p.title) + '</h1>' +
-    (p.client ? '<p class="pg-client">' + (p.clientUrl ? '<a href="' + p.clientUrl + '" target="_blank" rel="noopener noreferrer">' + esc(p.client) + '</a>' : esc(p.client)) + (p.location ? ' · ' + t('loc', p.location) : '') + '</p>' : '') +
+    (p.client ? '<p class="pg-client">' + (p.clientUrl ? '<a href="' + p.clientUrl + '" target="_blank" rel="noopener noreferrer">' + tx('client', p.client) + '</a>' : tx('client', p.client)) + (p.location ? ' · ' + t('loc', p.location) : '') + '</p>' : '') +
     '</div></section>';
 
   // 01 overview
@@ -111,7 +112,7 @@
     html += '<section class="pg-sec pg-review"><div class="wrap rise"><span class="label" data-i18n="pg.review">[ Client review ]</span>' +
       [p.review].concat(p.moreReviews || []).map(function (r, j) {
         return '<figure class="pg-quote' + (j ? ' pg-quote--sm' : '') + '"><span class="pg-qmark" aria-hidden="true">“</span><blockquote>' + t('review' + (j || ''), unquote(r.q)) + '</blockquote>' +
-          '<figcaption class="pg-who">' + esc(r.who) + ' <button type="button" class="rvw-orig" data-full="' + r.shot + '" data-alt="Original message"><span data-i18n="rv.orig">View original</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6"/></svg></button></figcaption></figure>';
+          '<figcaption class="pg-who">' + tx('who', r.who) + ' <button type="button" class="rvw-orig" data-full="' + r.shot + '" data-alt="Original message"><span data-i18n="rv.orig">View original</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 11 11 3M5 3h6v6"/></svg></button></figcaption></figure>';
       }).join('') + '</div></section>';
   }
   // one compact closing row: related services on the left, "Start a similar project" on the right,
