@@ -115,7 +115,7 @@ drawingsTitle: { en: 'From the designer’s plan set and mockups', ru: 'Из п�
     materials: ['material-1', 'material-2', 'material-3', 'material-4', 'material-5', 'material-6', 'material-7', 'material-8', 'material-9', 'material-10', 'material-11', 'material-12'], materialsStill: true,
     video: 'model-video', models: ['model-1', 'model-2', 'model-3', 'model-4'],
     modelText: { en: 'I built the 3D model from the plan set and reworked the plan where the specification asked for it. The video walks through the model; below are the four angles.', ru: '3D-модель я построила по пакету чертежей и доработала план там, где этого требовала спецификация. На видео — проход по модели, ниже — четыре ракурса.' },
-    angle: 'angle-2', angleFinal: 'final-2',
+    angle: 'angle-great-room', angleFinal: 'final-2',
     revText: { en: 'Two free revision rounds are included on every view. Patrick wanted to refine the design further, so the extra rounds were added to the order, and he gladly paid for them.', ru: 'Два бесплатных раунда правок на каждый вид включены. Патрик хотел доработать дизайн дальше, поэтому дополнительные круги добавили к заказу, и он охотно их оплатил.' },
     finals: ['final-1', 'final-2', 'final-3', 'final-4', 'final-5'], zoom: ['zoom-1', 'zoom-2', 'zoom-3', 'zoom-4', 'zoom-5'],
     review: { q: { en: '“Of course! I’m so glad I found you! Your artwork is adding so much to my presentations and I’m so excited to share them with my clients.”', ru: '«Конечно! Я так рад, что нашёл вас! Ваши работы так много добавляют моим презентациям, и мне не терпится показать их клиентам.»' }, who: { en: 'Patrick, Interior designer', ru: 'Patrick, дизайнер интерьера' }, shot: 'images/projects/four-rooms-presentation/review-shot.png' }
