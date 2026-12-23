@@ -4,6 +4,14 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* New Year 2027, New York time (UTC−5): snow in the hero dot grid and the footer greeting Dec 23 – Jan 10 (html.ny-on),
+     "back at work on January 4" until then (html.ny-hol), the gift strip until Jan 31 23:59 (then html.ny-gift-off hides it) */
+  (function () {
+    var n = Date.now(), c = document.documentElement.classList;
+    if (n >= Date.UTC(2026, 11, 23, 5) && n < Date.UTC(2027, 0, 11, 5)) c.add('ny-on');
+    if (n < Date.UTC(2027, 0, 4, 5)) c.add('ny-hol');
+    if (n < Date.UTC(2026, 11, 23, 5) || n >= Date.UTC(2027, 1, 1, 5)) c.add('ny-gift-off');
+  })();
   var fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   var lang = 'en';
 
@@ -83,6 +91,21 @@
 
     'nav.bf': 'Чёрная пятница', 'bf.formtag': 'Акция «Чёрная пятница»: до −25% и подарки',
     'bf.strip': 'Чёрная пятница · 23 ноября – 1 декабря · До −25% на визуализации · 3D-модель в подарок · 2D-план этажа в подарок от 6 видов',
+    'ny.strip': 'Новогодний подарок · Закажите 2 вида — третий в подарок · 23 декабря – 31 января', 'ny.hol': ' · С праздниками · Работаю с 4 января', 'ny.mq': 'С праздниками · До встречи в 2027',
+    'nav.of': 'Предложения 2027', 'of.crumb': 'Предложения 2027', 'of.label': '[ Предложения 2027 ]', 'of.h1': 'Для дизайнеров и ' + I('архитекторов'),
+    'of.lead': 'Интерьерные и архитектурные виды, нарисованные вручную по вашему плану. Вот что ждёт вас в 2027 году.',
+    'of.g.tag': 'Новогодний подарок', 'of.g.date': '23 декабря – 31 января', 'of.g.h': 'Закажите 2 вида — ' + I('третий в подарок'),
+    'of.g.p': 'Оформите заказ или забронируйте дату с предоплатой 50% с <b>23 декабря</b> по <b>31 января</b> (по времени Нью-Йорка). Начать работу можно в любой момент до <b>28 февраля</b>.',
+    'of.g.btn': 'Заказать 2 вида + 1 в подарок', 'of.g.was': '3 вида $630', 'of.g.note': 'Один бесплатный вид на проект, той же цены или дешевле',
+    'of.from': 'С', 'of.jan1': '1 января 2027', 'of.c1.h': 'Каждый третий проект — ' + I('скидка 30%'),
+    'of.c1.p': 'Ваш <b>3-й, 6-й, 9-й</b> проект у меня от <b>5 видов</b> — со скидкой 30%.', 'of.c1.p2': 'Если проект меньше, скидка ждёт вашего следующего проекта от 5 видов.',
+    'of.c2.h': 'Порекомендуйте ' + I('коллегу'), 'of.c2.p': '<b>Вам:</b> когда коллега оплатит свой первый проект от 2 видов, в ваш следующий заказ от 3 видов я добавлю <b>один интерьерный вид в подарок</b>.',
+    'of.c2.p2': '<b>Вашему коллеге:</b> первый вид за <b>$180</b> вместо $210. Ему достаточно указать ваше имя в заявке.',
+    'of.know.h': 'Полезно знать', 'of.know': 'Скидки за количество (10% от 3 видов, 14% от 6, 17% от 12) считаются только по оплаченным видам. Один бесплатный вид на проект. Скидка 30% заменяет скидку за количество. Предложения не действуют для бронирований Black Friday.',
+    'of.flabel': '[ Предложения 2027 ]', 'of.fh': 'Пришлите план — ' + I('получите предложение'),
+    'of.fp': 'Расскажите о проекте: я отвечу в течение 24 часов и назову цену с подарком или скидкой, которая вам подходит.',
+    'of.hol': 'Праздники: я снова работаю с <b>4 января</b>. На заявки, присланные раньше, отвечу в первую очередь.',
+    'of.formtag': 'Предложения 2027: третий вид в подарок · −30% на каждый третий проект · подарок за рекомендацию',
     'bf.slots': 'До <b>12 проектов в месяц</b> · места распределяются по порядку предоплат',
     'bf.o1e2': '2 интерьера + 1 экстерьер + 1 аксонометрия: <s>$830</s> <b>$664</b>', 'bf.exl': 'Примеры расчёта', 'bf.o2e2': '2 интерьера + 2 аксонометрии + 1 экстерьер + 1 фасад: <s>$1 180</s> <b>$885</b>, и план этажа в подарок', 'bf.q18': 'Можно ли собрать проект из разных услуг?', 'bf.a18': 'Да. Интерьеры, экстерьеры, фасады и разрезы, аксонометрия и планы этажей считаются видами одного проекта. Например, <b>2 интерьера + 2 аксонометрии + 1 экстерьер + 1 фасад</b> — это <b>6 видов</b>: <b>−25%</b> и оба подарка, включая бесплатный цветной 2D-план этажа. Примеры на этой странице — только образцы расчёта; точную цену я подтверждаю, когда увижу бриф.',
     'bf.g0': 'Как воспользоваться акцией', 'bf.tl': '[ Ð£ÑÐ»Ð¾Ð²Ð¸Ñ ]', 'bf.qh': 'ÐÐ¾Ð¿ÑÐ¾ÑÑ ' + I('Ð¾Ð± Ð°ÐºÑÐ¸Ð¸'),
@@ -314,6 +337,7 @@
     modeling: { t: '3D-моделирование интерьеров в SketchUp | Светлана Постол', d: 'Модели интерьеров в SketchUp для дизайнеров: белая от $120, цветная от $220, по вашим планам и спецификации. До 2 дней.' },
 
     blackfriday: { t: 'Чёрная пятница: до −25% на визуализации | Светлана Постол', d: 'Чёрная пятница, 23 ноября – 1 декабря: −20% от 3 видов, −25% от 6, 3D-модель SketchUp и 2D-план этажа в подарок. Выполнение до 28 февраля 2027.' },
+    offers: { t: 'Предложения 2027: третий вид в подарок | Светлана Постол', d: 'Закажите 2 визуализации — третья в подарок (23 декабря – 31 января). С января 2027: −30% на каждый третий проект и вид в подарок за рекомендацию коллеги.' },
 
     floorplans: { t: 'Визуализация планов и генпланов | Светлана Постол', d: 'Цветные 2D-планы этажей, архитектурные планы, 3D-планы и генпланы для дизайнеров и архитекторов. От $170, срок до 2 дней.' },
     axo: { t: 'Аксонометрия интерьеров | Светлана Постол', d: 'Аксонометрия комнат и целых этажей для дизайнеров интерьера: как связаны помещения, без перспективных искажений. $180 за 1–2 комнаты.' },
@@ -389,19 +413,23 @@
   hero.addEventListener('pointermove', function (e) { var r = hero.getBoundingClientRect(); fs.tx = ((e.clientX - r.left) / r.width - 0.5) * 2; wake(); });
 
   /* hero background: dot grid with lens + preview switcher */
+  var snow = document.documentElement.classList.contains('ny-on') && !reduce, heroVis = true;
   var dc = $('#dots'), dx = dc.getContext('2d'), dm = { x: -999, y: -999, k: 0, kt: 0, raf: 0 }, dW = 0, dH = 0, dpr = 1;
   function dsize() { dpr = Math.min(2, window.devicePixelRatio || 1); dW = hero.clientWidth; dH = hero.clientHeight; dc.width = dW * dpr; dc.height = dH * dpr; ddraw(); }
   function ddraw() {
     dx.setTransform(dpr, 0, 0, dpr, 0, 0); dx.clearRect(0, 0, dW, dH);
     var S = 30, R = 150;
-    for (var y = S / 2; y < dH; y += S) {
-      for (var x = S / 2; x < dW; x += S) {
-        var vx = x - dm.x, vy = y - dm.y, d = Math.sqrt(vx * vx + vy * vy), t = 0;
+    var now = performance.now() / 1000;
+    for (var y = S / 2 - (snow ? S : 0); y < dH; y += S) {
+      for (var x = S / 2, col = 0; x < dW; x += S, col++) {
+        var bx = x, by = y;
+        if (snow) { var h = Math.sin(col * 12.9898 + 4.1) * 43758.5453; h -= Math.floor(h); by += (now * (4 + h * 8) + h * S) % S; bx += Math.sin(now * 0.6 + col * 1.3 + y * 0.02) * 2.2; }
+        var vx = bx - dm.x, vy = by - dm.y, d = Math.sqrt(vx * vx + vy * vy), t = 0;
         if (d < R) { t = 1 - d / R; t = t * t * (3 - 2 * t) * dm.k; }
-        var px = x, py = y;
+        var px = bx, py = by;
         if (t > 0 && d > 0.5) { px += vx / d * t * 9; py += vy / d * t * 9; }
-        var dk = document.documentElement.getAttribute('data-theme') === 'dark', b0 = dk ? 236 : 39;
-        dx.fillStyle = 'rgba(' + Math.round(b0 + (181 - b0) * t) + ',' + Math.round((dk ? 230 : 37) + ((dk ? 131 : 131) - (dk ? 230 : 37)) * t) + ',' + Math.round((dk ? 220 : 36) + (93 - (dk ? 220 : 36)) * t) + ',' + (0.14 + t * 0.34).toFixed(3) + ')';
+        var dk = document.documentElement.getAttribute('data-theme') === 'dark', b0 = dk ? 236 : 39; var g0 = dk ? 230 : 37, c0 = dk ? 220 : 36; if (snow) { b0 = dk ? 196 : 92; g0 = dk ? 216 : 126; c0 = dk ? 232 : 156; } var lr = 181, lg = 131, lb = 93;
+        dx.fillStyle = 'rgba(' + Math.round(b0 + (lr - b0) * t) + ',' + Math.round(g0 + (lg - g0) * t) + ',' + Math.round(c0 + (lb - c0) * t) + ',' + (0.14 + t * 0.34).toFixed(3) + ')';
         dx.beginPath(); dx.arc(px, py, 1.2 + t * 1.5, 0, 6.2832); dx.fill();
       }
     }
@@ -410,12 +438,17 @@
   function dloop() {
     dm.k += (dm.kt - dm.k) * 0.12;
     ddraw();
-    if (Math.abs(dm.kt - dm.k) > 0.01 || dm.kt) dm.raf = requestAnimationFrame(dloop); else dm.raf = 0;
+    if (Math.abs(dm.kt - dm.k) > 0.01 || dm.kt || (snow && heroVis && !document.hidden)) dm.raf = requestAnimationFrame(dloop); else dm.raf = 0;
   }
   function dkick() { if (!dm.raf && !reduce) dm.raf = requestAnimationFrame(dloop); }
   hero.addEventListener('pointermove', function (e) { var r = hero.getBoundingClientRect(); dm.x = e.clientX - r.left; dm.y = e.clientY - r.top; dm.kt = 1; dkick(); });
   hero.addEventListener('pointerleave', function () { dm.kt = 0; dkick(); });
   dsize(); window.addEventListener('resize', dsize);
+  if (snow) {
+    if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { heroVis = es[0].isIntersecting; if (heroVis) dkick(); }, { threshold: 0 }).observe(hero);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) dkick(); });
+    dkick();
+  }
   } // end hero-only code
 
   var lb = $('#lb'), lbi = $('#lbi'), cur = 0, lastFocus = null, lbList = fcs;
@@ -822,7 +855,7 @@
     if (form.elements._gotcha.value) return; // honeypot (Formspree also drops posts that fill _gotcha)
     var d = {}; ['name', 'email', 'type', 'views', 'deadline', 'link', 'message'].forEach(function (n) { d[n] = form.elements[n].value.trim(); });
     d.language = lang; d._subject = d.type ? 'Project inquiry: ' + d.type : 'Question from the website';
-    if (form.elements.offer && form.elements.offer.value) { d.offer = form.elements.offer.value; d._subject += ' · ' + d.offer; } // Black Friday briefs are marked in the email
+    if (form.elements.offer && form.elements.offer.value) { d.offer = form.elements.offer.value; d._subject += ' · ' + d.offer; } // offer briefs (Black Friday, Offers 2027) are marked in the email
     var ep = form.getAttribute('data-endpoint'), btn = form.querySelector('button[type=submit]');
     if (ep) {
       btn.disabled = true; say(M.wait);

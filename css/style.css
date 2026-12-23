@@ -1281,14 +1281,14 @@ html[data-theme="dark"] body[data-page="blackfriday"] .site-header { background:
 }
 /* Black Friday strip above the menu on every page: fixed at the very top, the header sits under it (--bfbar);
    gone after the offer (html.bf-off) */
-:root { --bfbar: 0px; } /* the offer strip is gone (Black Friday ended); set 34px again for a new strip */
-html.bf-off { --bfbar: 0px; }
+:root { --bfbar: 34px; } /* the New Year strip (.ny-strip) is on; 0 once it is over (html.ny-gift-off) */
+html.ny-gift-off { --bfbar: 0px; }
 .bf-strip { position: fixed; inset: 0 0 auto 0; z-index: 101; height: var(--bfbar); padding: 0; display: flex; align-items: center; background: #111; color: #f3d9a4; }
 .bf-track span { font-size: .75rem; }
 .site-header { top: var(--bfbar); }
 body { padding-top: var(--bfbar); }
 .mmenu { top: var(--bfbar); }
-@media (max-width: 760px) { :root { --bfbar: 0px; } .bf-strip { padding: 0; } .bf-track span { font-size: .6875rem; } }
+@media (max-width: 760px) { :root { --bfbar: 30px; } html.ny-gift-off { --bfbar: 0px; } .bf-strip { padding: 0; } .bf-track span { font-size: .6875rem; } }
 /* the menu item is a black pill */
 .nav .nav-bf { padding: 6px 14px 6px 11px; border-radius: 999px; background: #111; color: #f3d9a4; }
 .nav .nav-bf::after { display: none; }
@@ -1382,3 +1382,104 @@ main { display: flow-root; } /* the first block's top margin stays inside main, 
 .pf-jump .btn:hover .ico { transform: none; }
 .pf-more { padding-top: clamp(56px, 7vw, 104px); }
 .pf-more #more { margin-top: 0; }
+
+/* ---------- New Year 2027 (main.js: html.ny-on / ny-hol / ny-gift-off by date) ---------- */
+/* the strip above the header: light, the site's beige, links to offers.html */
+.ny-strip { position: fixed; inset: 0 0 auto 0; z-index: 101; height: var(--bfbar); display: flex; align-items: center; overflow: hidden; background: var(--beige); color: var(--graphite); border-bottom: 1px solid rgba(39, 37, 36, .08); }
+.ny-track { display: flex; width: max-content; animation: ft-run 60s linear infinite; }
+.ny-item { flex: none; padding-right: 3em; font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+.ny-strip:hover .ny-track { animation-play-state: paused; }
+html.ny-gift-off .ny-strip, html:not(.ny-hol) .ny-hol, html:not(.ny-hol) .of-hol { display: none; }
+@media (max-width: 760px) { .ny-item { font-size: .6875rem; } }
+@media (prefers-reduced-motion: reduce) { .ny-track { animation: none; } }
+html[data-theme="dark"] .ny-strip { background: #2a2725; color: var(--graphite); border-bottom-color: rgba(255, 255, 255, .06); }
+/* the footer's running line greets the season */
+.ny-mq { display: none; }
+html.ny-on .ny-mq { display: inline; }
+/* offers.html */
+.of-pic { margin: clamp(28px, 3.5vw, 48px) 0 0; border-radius: var(--r); overflow: hidden; aspect-ratio: 16 / 7; background: #e6e1d9; }
+.of-pic img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
+.of-gift { margin-top: clamp(16px, 2vw, 24px); display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 24px 40px; align-items: center; padding: clamp(24px, 3.4vw, 44px); border-radius: var(--r); background: var(--graphite); color: var(--white); }
+.of-gift p { margin: 14px 0 0; max-width: 46ch; line-height: 1.55; color: rgba(255, 255, 255, .82); }
+.of-gift p b { color: var(--white); }
+.of-gift-r { display: flex; flex-direction: column; align-items: flex-end; text-align: right; gap: 2px; }
+.of-was { font-size: 1.25rem; color: rgba(255, 255, 255, .55); }
+.of-price { font-size: clamp(3rem, 6vw, 4.5rem); font-weight: 700; line-height: 1; letter-spacing: -.02em; }
+.of-note { margin-top: 8px; font-size: .875rem; color: rgba(255, 255, 255, .7); }
+.of-btn { margin-top: 22px; }
+.of-tagrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.of-tag { font-size: .8125rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--brown); }
+.of-date { display: inline-block; padding: 6px 14px; border-radius: 999px; background: var(--beige); color: var(--graphite); font-size: .9375rem; font-weight: 700; }
+.of-date--d { background: var(--brown-d); color: var(--white); }
+.of-h { margin: 14px 0 0; font-size: clamp(1.5rem, 2.4vw, 2.125rem); font-weight: 600; line-height: 1.15; letter-spacing: -.01em; }
+.of-gift .of-h .ital { color: var(--beige); }
+.of-cards { margin-top: clamp(16px, 2vw, 24px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); }
+.of-card { padding: clamp(22px, 3vw, 36px); border: 1px solid var(--line); border-radius: var(--r); background: var(--white); }
+.of-card p { margin: 12px 0 0; line-height: 1.55; }
+.of-card .of-tag { color: var(--brown-d); }
+.of-know { margin-top: clamp(22px, 3vw, 36px); padding-top: 18px; border-top: 1px solid var(--line); }
+.of-know-h { margin: 0; font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.of-know p { margin: 8px 0 0; max-width: 90ch; font-size: .9375rem; line-height: 1.55; color: var(--mute); }
+#of-form { scroll-margin-top: calc(var(--bfbar) + 68px); }
+.of-form .of-hol { margin-top: 12px; padding: 10px 14px; border-radius: var(--r); background: var(--gray); }
+@media (max-width: 900px) {
+  .of-gift { grid-template-columns: 1fr; }
+  .of-gift-r { align-items: flex-start; text-align: left; }
+  .of-cards { grid-template-columns: 1fr; }
+  .of-pic { aspect-ratio: 4 / 3; }
+}
+html[data-theme="dark"] .of-card { background: #22201f; }
+html[data-theme="dark"] .of-gift { background: #1c1a19; }
+
+/* ---------- winter blue for the New Year pieces (Svetlana's request: shades of blue) ---------- */
+:root { --ice: #e4edf4; --frost: #c7d8e6; --winter: #5a7d9a; --winter-d: #1f344a; }
+.ny-strip { background: var(--ice); color: var(--winter-d); border-bottom-color: rgba(31, 52, 74, .1); }
+html[data-theme="dark"] .ny-strip { background: var(--winter-d); color: var(--ice); }
+/* "Offers 2027" in the menu: an ice-blue pill with a snowflake */
+.of-i { width: 16px; height: 16px; flex: none; }
+.nav .nav-of { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px 6px 11px; border-radius: 999px; background: var(--ice); color: var(--winter-d); }
+.nav .nav-of::after { display: none; }
+.nav .nav-of:hover { background: var(--winter-d); color: #fff; }
+.mmenu nav a.nav-of { display: flex; align-items: center; gap: 10px; align-self: flex-start; padding: 8px 18px 8px 14px; margin: 6px 0; border: 0; border-radius: 999px; background: var(--ice); color: var(--winter-d); font-size: 1.125rem; }
+.mmenu nav a.nav-of .of-i { width: 22px; height: 22px; }
+html[data-theme="dark"] .nav .nav-of, html[data-theme="dark"] .mmenu nav a.nav-of { background: var(--winter-d); color: var(--ice); }
+/* offers.html in winter blue */
+.of-top { background: linear-gradient(180deg, var(--ice) 0, var(--white) 520px); }
+.of-gift { background: var(--winter-d); }
+.of-gift .of-tag { color: var(--frost); }
+.of-gift .of-h .ital { color: var(--frost); }
+.of-date { background: var(--ice); color: var(--winter-d); }
+.of-date--d { background: var(--winter); color: #fff; }
+.of-card .of-tag { color: var(--brown-d); }
+.of-card { border-color: var(--frost); }
+.of-pic { background: var(--ice); }
+.of-btn.btn--accent { background: var(--ice); color: var(--winter-d); }
+.of-btn.btn--accent:hover { background: #fff; color: var(--winter-d); }
+.of-form { background: linear-gradient(180deg, var(--white) 0, var(--ice) 100%); }
+.of-form .bf-formtag { background: var(--winter-d); }
+.of-form .of-hol { background: #fff; border: 1px solid var(--frost); }
+.of-know { border-top-color: var(--frost); }
+html[data-theme="dark"] .of-top, html[data-theme="dark"] .of-form { background: var(--white); }
+html[data-theme="dark"] .of-gift { background: #18283a; }
+/* with "Offers 2027" in the menu the header is fuller: names never wrap, and below 1240px the header's
+   "Start a project" button steps aside (Contact is in the menu, the mobile menu keeps its own button) */
+.logo, .nav > a, .nav-dd > a { white-space: nowrap; }
+@media (max-width: 1240px) { .hdr-r > .btn--sm { display: none; } }
+@media (max-width: 980px) { .nav .nav-of { padding: 7px 9px; } .nav .nav-of span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } } /* 901–980px: just the snowflake */
+
+/* ---------- winter look for the whole site, Dec 23 – Jan 31 (html.ny-winter, set in every page head by date) ----------
+   navy instead of graphite and ice instead of beige; the browns stay as the warm accent (Svetlana: blue and brown together) */
+html.ny-winter {
+  --graphite: #1f2b38; --beige: #dfe8ef; --gray: #f0f4f7;
+  --mute: rgba(31, 43, 56, .74); --line: rgba(31, 43, 56, .14);
+}
+html.ny-winter .hero { background: linear-gradient(180deg, #f9fbfc 0%, #ebf1f5 55%, #e0e9f0 100%); }
+html.ny-winter[data-theme="dark"] {
+  --graphite: #e6eef4; --white: #121820; --gray: #18202a; --beige: #222c37;
+  --mute: rgba(230, 238, 244, .7); --line: rgba(230, 238, 244, .15);
+}
+html.ny-winter[data-theme="dark"] .hero { background: linear-gradient(180deg, #151c25 0%, #121820 55%, #0f141b 100%); }
+html.ny-winter[data-theme="dark"] .site-footer, html.ny-winter[data-theme="dark"] .custom, html.ny-winter[data-theme="dark"] .badge, html.ny-winter[data-theme="dark"] .skip {
+  --graphite: #1f2b38; --white: #ffffff; --beige: #dfe8ef; --gray: #f0f4f7; --brown: #b5835d; --brown-d: #8a5d3b;
+}
+html.ny-winter[data-theme="dark"] .site-footer { background: #0d131a; }
