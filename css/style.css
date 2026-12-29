@@ -1386,7 +1386,7 @@ main { display: flow-root; } /* the first block's top margin stays inside main, 
 /* ---------- New Year 2027 (main.js: html.ny-on / ny-hol / ny-gift-off by date) ---------- */
 /* the strip above the header: light, the site's beige, links to offers.html */
 .ny-strip { position: fixed; inset: 0 0 auto 0; z-index: 101; height: var(--bfbar); display: flex; align-items: center; overflow: hidden; background: var(--beige); color: var(--graphite); border-bottom: 1px solid rgba(39, 37, 36, .08); }
-.ny-track { display: flex; width: max-content; animation: ft-run 60s linear infinite; }
+.ny-track { display: flex; width: max-content; animation: ft-run 150s linear infinite; }
 .ny-item { flex: none; padding-right: 3em; font-size: .75rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
 .ny-strip:hover .ny-track { animation-play-state: paused; }
 html.ny-gift-off .ny-strip, html:not(.ny-hol) .ny-hol, html:not(.ny-hol) .of-hol { display: none; }
@@ -1484,3 +1484,8 @@ html.ny-winter[data-theme="dark"] .site-footer, html.ny-winter[data-theme="dark"
 }
 html.ny-winter[data-theme="dark"] .site-footer { background: #0d131a; }
 @media (max-width: 374px) { .social--mm { gap: 0; } .social--mm a { width: 38px; } } /* six icons and the theme button on one line on the narrowest phones */
+/* contact page: "See more of my work:" + Instagram, YouTube and Pinterest, thin brown icons in white circles */
+.social--ct { gap: 10px; }
+.social--ct a { width: 48px; height: 48px; background: var(--white); color: var(--brown-d); box-shadow: inset 0 0 0 1px var(--line); }
+.social--ct svg { width: 23px; height: 23px; stroke-width: 1.4; }
+.social--ct a:hover { background: var(--brown-d); color: var(--white); }
