@@ -1483,3 +1483,4 @@ html.ny-winter[data-theme="dark"] .site-footer, html.ny-winter[data-theme="dark"
   --graphite: #1f2b38; --white: #ffffff; --beige: #dfe8ef; --gray: #f0f4f7; --brown: #b5835d; --brown-d: #8a5d3b;
 }
 html.ny-winter[data-theme="dark"] .site-footer { background: #0d131a; }
+@media (max-width: 374px) { .social--mm { gap: 0; } .social--mm a { width: 38px; } } /* six icons and the theme button on one line on the narrowest phones */
